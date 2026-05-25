@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FUTMARCK - A melhor loja de chuteiras profissionais com estilo minimalista.">
+    <title>FUTMARCK | Elite Football Boots</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- PayPal SDK -->
+    <script src="https://www.paypal.com/sdk/js?client-id=AegjEvCxGZ5ngRWaxmuZsH-A3W24t_jx4H-11J7xuzDyo9IllJkyUmgF3ZdWUQzZXErVEz6-bSyQLqsL&currency=BRL"></script>
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+    <!-- Elite Intro -->
+    <div id="intro" role="presentation">
+        <div class="intro-logo">FUTMARCK</div>
+    </div>
+
+    <!-- Header -->
+    <header role="banner">
+        <div class="navbar">
+            <a href="index.html" class="logo" aria-label="FUTMARCK Home">FUTMARCK</a>
+            <nav role="navigation">
+                <ul>
+                    <li><a href="index.html?cat=lancamentos">Lançamentos</a></li>
+                    <li><a href="index.html?cat=homem">Homem</a></li>
+                    <li><a href="index.html?cat=mulher">Mulher</a></li>
+                    <li><a href="index.html?cat=criancas">Crianças</a></li>
+                    <li><a href="index.html?cat=ofertas">Ofertas</a></li>
+                </ul>
+            </nav>
+            <div class="nav-tools">
+                <!-- Hamburger Menu Button -->
+                <button id="menu-toggle" class="menu-toggle" aria-label="Abrir Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <!-- Google Login Button -->
+                <div id="g_id_onload"
+                     data-client_id="YOUR_GOOGLE_CLIENT_ID"
+                     data-callback="App.handleGoogleLogin"
+                     data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin" data-type="icon" data-shape="circle"></div>
+                
+                <button aria-label="Buscar" style="background:none; border:none; font-size:20px;"><i class="fas fa-search"></i></button>
+                <button id="cart-btn" aria-label="Ver Carrinho" style="background:none; border:none; font-size:20px; position:relative;">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" style="position:absolute; top:-5px; right:-10px; background:black; color:white; font-size:10px; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center;">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-nav" class="mobile-nav">
+        <ul>
+            <li><a href="index.html?cat=lancamentos">Lançamentos</a></li>
+            <li><a href="index.html?cat=homem">Homem</a></li>
+            <li><a href="index.html?cat=mulher">Mulher</a></li>
+            <li><a href="index.html?cat=criancas">Crianças</a></li>
+            <li><a href="index.html?cat=ofertas">Ofertas</a></li>
+        </ul>
+        <div style="margin-top:auto; padding-bottom:40px;">
+            <button class="btn btn-black" style="width:100%;" onclick="window.location.href='html/admin-dashboard.html'">PAINEL ADM</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <h1 id="hero-title">MOVE TO ZERO</h1>
+                <p>O futuro do esporte é sustentável. Conheça a nova linha Phantom Elite.</p>
+                <div style="margin-top: 32px; display: flex; gap: 12px; justify-content: center;">
+                    <a href="#produtos" class="btn btn-black">Comprar Agora</a>
+                    <a href="#" class="btn btn-outline">Saiba Mais</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Listing -->
+        <section class="products-section" id="produtos">
+            <div class="main-layout">
+                <!-- Advanced Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="filter-mobile-header">
+                        <h2 style="font-size: 24px; font-weight: 900;">FILTROS</h2>
+                        <button id="close-filter" style="background:none; border:none; font-size:30px;">&times;</button>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Categorias</h4>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox cat-filter" value="homem"> Homem
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox cat-filter" value="mulher"> Mulher
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox cat-filter" value="criancas"> Crianças
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox cat-filter" value="lancamentos"> Lançamentos
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Preço</h4>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox price-filter" value="0-500"> Até R$ 500
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox price-filter" value="500-1500"> R$ 500 - R$ 1500
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox price-filter" value="1500-99999"> Acima de R$ 1500
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Tamanho</h4>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;">
+                            <button class="btn btn-outline" style="padding: 5px; font-size: 12px;">38</button>
+                            <button class="btn btn-outline" style="padding: 5px; font-size: 12px;">39</button>
+                            <button class="btn btn-outline" style="padding: 5px; font-size: 12px;">40</button>
+                            <button class="btn btn-outline" style="padding: 5px; font-size: 12px;">41</button>
+                            <button class="btn btn-outline" style="padding: 5px; font-size: 12px;">42</button>
+                            <button class="btn btn-outline" style="padding: 5px; font-size: 12px;">43</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <div style="flex-grow: 1;">
+                    <div class="grid-controls">
+                        <h2 id="product-count">0 Produtos</h2>
+                        <button id="filter-btn-mobile" class="filter-btn-mobile">
+                            FILTRAR <i class="fas fa-sliders-h"></i>
+                        </button>
+                    </div>
+                    <div class="products-grid" id="products-grid">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div id="overlay" class="overlay"></div>
+    <aside id="cart-sidebar" class="sidebar" role="dialog" aria-labelledby="cart-title">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px">
+            <h2 id="cart-title">CARRINHO</h2>
+            <button id="close-cart" aria-label="Fechar Carrinho" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
+        </div>
+        <div id="cart-items" style="flex:1; overflow-y:auto;">
+            <!-- Injected via JS -->
+        </div>
+        <div style="border-top:1px solid #eee; padding-top:20px; margin-top:20px">
+            <div style="display:flex; justify-content:space-between; font-weight:900; font-size:18px; margin-bottom:20px">
+                <span>TOTAL</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            
+            <!-- PayPal Button Container -->
+            <div id="paypal-button-container" style="margin-top:20px"></div>
+            
+            <div style="display:flex; justify-content:center; gap:15px; margin-top:15px; font-size:24px; color:#757575">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fab fa-cc-mastercard"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>AJUDA</h4>
+                <ul>
+                    <li><a href="#">Status do Pedido</a></li>
+                    <li><a href="#">Envio e Entrega</a></li>
+                    <li><a href="#">Devoluções</a></li>
+                    <li><a href="#">Pagamentos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>SOBRE</h4>
+                <ul>
+                    <li><a href="#">Nossa História</a></li>
+                    <li><a href="#">Sustentabilidade</a></li>
+                    <li><a href="#">Carreiras</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>REDES SOCIAIS</h4>
+                <div style="display:flex; gap:15px; font-size:20px">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>CONTATO</h4>
+                <p style="font-size:12px; color:#757575">contato@futmarck.com</p>
+            </div>
+        </div>
+        <div style="margin-top:60px; padding-top:20px; border-top:1px solid #333; display:flex; justify-content:space-between; font-size:10px; color:#757575">
+            <p>&copy; 2024 FUTMARCK, Inc. Todos os direitos reservados.</p>
+            <div style="display:flex; gap:20px">
+                <a href="#">Termos de Uso</a>
+                <a href="#">Privacidade</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

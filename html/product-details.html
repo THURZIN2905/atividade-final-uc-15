@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Produto | FUTMARCK</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .product-nav {
+            padding: 20px 48px;
+            font-size: 14px;
+            color: var(--gray-300);
+        }
+        .product-nav a { color: inherit; text-decoration: none; }
+        .product-nav a:hover { color: var(--primary); }
+        
+        .benefit-tag {
+            background: var(--gray-100);
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .tech-specs {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .spec-item h4 { font-size: 14px; margin-bottom: 10px; text-transform: uppercase; }
+        .spec-item p { font-size: 14px; color: var(--gray-300); line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a href="../index.html" class="logo">FUTMARCK</a>
+            <nav>
+                <ul>
+                    <li><a href="../index.html?cat=lancamentos">Lançamentos</a></li>
+                    <li><a href="../index.html?cat=homem">Homem</a></li>
+                    <li><a href="../index.html?cat=mulher">Mulher</a></li>
+                </ul>
+            </nav>
+            <div class="nav-tools">
+                <a href="../index.html" style="color:black; font-size:14px; font-weight:600; text-decoration:none"><i class="fas fa-arrow-left"></i> VOLTAR</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="product-nav">
+        <a href="../index.html">Início</a> / <span id="breadcrumb-cat">Categoria</span> / <span id="breadcrumb-name" style="color:var(--primary)">Produto</span>
+    </div>
+
+    <main class="products-section" style="margin-top:0">
+        <div id="product-detail-container" style="display:grid; grid-template-columns: 1.5fr 1fr; gap:60px">
+            <!-- Injected via JS -->
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get('id'));
+            
+            const baseProducts = [
+                { 
+                    id: 1, 
+                    name: 'Nike Phantom GX II Elite', 
+                    price: 1899.90, 
+                    category: 'homem', 
+                    img: 'https://images.nike.com/is/image/DotCom/FJ2559_001_A_PREM?wid=800',
+                    desc: 'A Nike Phantom GX II Elite foi projetada para os jogadores mais precisos do mundo. Com a revolucionária tecnologia Nike Gripknit, ela oferece um toque excepcional na bola em qualquer condição climática.',
+                    specs: [
+                        { title: 'Toque Superior', text: 'O material Gripknit cobre a área de impacto para um controle refinado.' },
+                        { title: 'Tração Agility', text: 'O padrão de tração Cyclone 360 permite movimentos rápidos e cortes precisos.' },
+                        { title: 'Ajuste Dinâmico', text: 'O Flyknit assimétrico proporciona um ajuste firme e confortável como uma meia.' }
+                    ]
+                },
+                { 
+                    id: 2, 
+                    name: 'Nike Mercurial Air Zoom', 
+                    price: 2199.90, 
+                    category: 'homem', 
+                    img: 'https://images.nike.com/is/image/DotCom/DJ5617_146_A_PREM?wid=800',
+                    desc: 'Sinta a velocidade com a Nike Mercurial Air Zoom. Pela primeira vez na história, a Nike desenvolveu uma unidade Zoom Air específica para o futebol, proporcionando um nível extra de amortecimento elástico.',
+                    specs: [
+                        { title: 'Unidade Zoom Air', text: 'Retorno de energia máximo para explosão nos primeiros passos.' },
+                        { title: 'Vaporposite+', text: 'Grade de malha aderente para controle de bola em alta velocidade.' },
+                        { title: 'Travas Tri-Star', text: 'Tração multidirecional para mudanças de direção instantâneas.' }
+                    ]
+                }
+                // ... outros produtos seguiriam o mesmo padrão
+            ];
+
+            const customProducts = JSON.parse(localStorage.getItem('futmarck_custom_products')) || [];
+            const allProducts = [...customProducts, ...Array.from({ length: 60 }, (_, i) => ({
+                ...baseProducts[i % baseProducts.length],
+                id: i + 1,
+                name: `${baseProducts[i % baseProducts.length].name} #${i + 1}`
+            }))];
+
+            const product = allProducts.find(p => p.id === id);
+            const container = document.getElementById('product-detail-container');
+
+            if (product) {
+                document.getElementById('breadcrumb-cat').innerText = product.category.toUpperCase();
+                document.getElementById('breadcrumb-name').innerText = product.name;
+
+                container.innerHTML = `
+                    <div class="gallery-wrapper">
+                        <div class="img-wrapper" style="background:#f5f5f5; border-radius:4px">
+                            <img src="${product.img}" style="width:100%; height:auto; display:block">
+                        </div>
+                        <div class="tech-specs">
+                            ${(product.specs || []).map(s => `
+                                <div class="spec-item">
+                                    <h4>${s.title}</h4>
+                                    <p>${s.text}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="details-wrapper">
+                        <span class="benefit-tag">MAIS VENDIDO</span>
+                        <h1 style="font-size:32px; font-weight:900; line-height:1.1; margin-bottom:10px">${product.name}</h1>
+                        <p style="font-weight:600; margin-bottom:20px">Chuteira de Campo Profissional</p>
+                        <p style="font-size:20px; font-weight:700; margin-bottom:40px">R$ ${product.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+                        
+                        <div style="margin-bottom:40px">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:15px">
+                                <span style="font-weight:700">Selecione o Tamanho</span>
+                                <a href="#" style="color:var(--gray-300); font-size:14px; text-decoration:underline">Guia de Tamanhos</a>
+                            </div>
+                            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px">
+                                ${[38,39,40,41,42,43,44,45].map(s => `<button class="btn btn-outline" style="padding:15px; font-size:14px">${s}</button>`).join('')}
+                            </div>
+                        </div>
+
+                        <button class="btn btn-black" style="width:100%; padding:20px; font-size:16px; margin-bottom:15px" onclick="addToCart(${product.id})">ADICIONAR AO CARRINHO</button>
+                        <button class="btn btn-outline" style="width:100%; padding:20px; font-size:16px"><i class="far fa-heart"></i> FAVORITAR</button>
+                        
+                        <div style="margin-top:50px; border-top:1px solid #eee; padding-top:30px">
+                            <p style="font-size:16px; line-height:1.8; color:var(--primary)">
+                                ${product.desc || 'Descrição detalhada do produto em breve.'}
+                            </p>
+                            <ul style="margin-top:20px; padding-left:20px; font-size:14px; color:var(--gray-300); line-height:2">
+                                <li>Cor mostrada: Black/White/Volt</li>
+                                <li>Estilo: FJ2559-001</li>
+                                <li>País/Região de Origem: Vietnã</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        function addToCart(id) {
+            // Lógica simplificada para detalhes
+            const cart = JSON.parse(localStorage.getItem('futmarck_cart')) || [];
+            // Em produção, buscaríamos os dados reais do produto
+            alert('Produto adicionado ao carrinho! Volte à home para ver seu carrinho atualizado.');
+        }
+    </script>
+</body>
+</html>
